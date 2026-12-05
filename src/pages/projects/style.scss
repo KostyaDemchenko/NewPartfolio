@@ -1,16 +1,73 @@
 @import "@/src/app/shortSyles.scss";
 
-.main-container {
-  overflow: unset;
+// Page styles are scoped: in dev, Next keeps the CSS of pages you visited,
+// and the unscoped rules here used to restyle the home page after a visit.
+.projects-page {
+  .main-container {
+    overflow: unset;
 
-  .hero-main {
-    @include flex(center, flex-start);
-    gap: 0;
-    overflow: hidden;
+    .hero-main {
+      @include flex(center, stretch);
+      gap: 0;
+      overflow: hidden;
+
+      @include mobile {
+        @include flex(flex-start, stretch);
+        @include f-direction(column);
+      }
+    }
+  }
+
+  // The filter column runs to the bottom of the window and scrolls on its own,
+  // so the whole technology list is reachable on any screen height.
+  .filters-panel {
+    @include flex(flex-start, stretch);
+    @include f-direction(column);
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
+
+    .accordion-item {
+      @include flex(flex-start, stretch);
+      @include f-direction(column);
+      flex: 1 1 auto;
+      min-height: 0;
+      border-bottom: none;
+    }
+
+    .accordion-content.open {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-top: 0;
+      // Scrolls with the wheel or a finger; no visible scrollbar. The fade at the
+      // bottom hints that the list goes on (the 24px bottom padding keeps the last
+      // item clear of it).
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
 
     @include mobile {
-      @include flex(flex-start, flex-start);
-      @include f-direction(column);
+      // In the stacked phone layout the panel keeps its own height
+      // instead of shrinking under the cards.
+      flex: none;
+      align-self: auto;
+
+      .accordion-item {
+        flex: none;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .accordion-content.open {
+        max-height: 60vh;
+      }
     }
   }
 }

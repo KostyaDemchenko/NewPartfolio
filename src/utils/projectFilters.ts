@@ -14,6 +14,8 @@ export interface FilterOption {
   /** How many projects would be shown if this option were (or stays) selected. */
   count: number;
   selected: boolean;
+  /** How many projects use this option at all, regardless of other filters. */
+  total: number;
 }
 
 export const EMPTY_FILTERS: FilterState = { tech: [], types: [] };
@@ -72,8 +74,7 @@ export function technologyOptions(
         total: tech.total,
       };
     })
-    .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label))
-    .map(({ total: _total, ...option }) => option);
+    .sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
 }
 
 export function typeOptions(
@@ -89,6 +90,7 @@ export function typeOptions(
       icon: null,
       count: withTech.filter((p) => p.type === type).length,
       selected: filters.types.includes(type),
+      total: projects.filter((p) => p.type === type).length,
     }))
     .sort((a, b) => a.label.localeCompare(b.label));
 }

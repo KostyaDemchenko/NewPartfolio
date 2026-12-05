@@ -116,3 +116,20 @@
     }
   }
 }
+
+// Before the first effect runs, phones keep accordions closed even though
+// they render open (open is the desktop default).
+@include mobile {
+  .accordion-item:not([data-ready]) {
+    .accordion-content {
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .accordion-trigger.open i {
+      transform: none;
+    }
+  }
+}

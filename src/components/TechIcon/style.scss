@@ -1,0 +1,12 @@
+.tech-icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  line-height: 1;
+  font-size: 1em;
+}
+
+i.tech-icon::before {
+  display: block;
+}

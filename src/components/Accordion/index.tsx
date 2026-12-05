@@ -11,7 +11,11 @@ interface AccordionProps {
 const MOBILE_QUERY = "(max-width: 570px)";
 
 const Accordion = ({ title, children, show = true }: AccordionProps) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  // Open from the first render on desktop, so the content is there when the
+  // ASCII reveal measures the page. Phones collapse it after mount; until then
+  // CSS keeps it closed there (see [data-ready] in style.scss).
+  const [isOpen, setIsOpen] = useState<boolean>(show);
+  const [ready, setReady] = useState(false);
   const contentId = useId();
 
   // React only to crossing the mobile breakpoint. Listening to every resize
@@ -20,12 +24,13 @@ const Accordion = ({ title, children, show = true }: AccordionProps) => {
     const media = window.matchMedia(MOBILE_QUERY);
     const sync = () => setIsOpen(show && !media.matches);
     sync();
+    setReady(true);
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, [show]);
 
   return (
-    <div className='accordion-item'>
+    <div className='accordion-item' data-ready={ready ? "" : undefined}>
       <button
         type='button'
         className={`accordion-trigger ${isOpen ? "open" : ""}`}

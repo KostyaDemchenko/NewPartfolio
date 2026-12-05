@@ -112,15 +112,19 @@ export function parseProjectDate(value: string | null | undefined) {
   };
 }
 
+// Matches the rewrite in next.config.mjs: same-origin images can be sampled by the ASCII reveal.
+const SANITY_IMAGE_HOST = /^https:\/\/cdn\.sanity\.io\/images\/[^/]+\/[^/]+\//;
+
 function imageUrl(source: unknown): string | null {
   if (!source) return null;
   try {
-    return urlFor(source as Parameters<typeof urlFor>[0])
+    const url = urlFor(source as Parameters<typeof urlFor>[0])
       .width(1000)
       .fit("max")
       .auto("format")
       .quality(80)
       .url();
+    return url.replace(SANITY_IMAGE_HOST, "/cms-images/");
   } catch {
     return null;
   }

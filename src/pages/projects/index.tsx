@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { GetStaticProps } from "next";
 import { useRouter } from "next/router";
+import { AsciiReveal } from "ascii-reveal";
 
 import HeadComponent from "@/src/components/Head";
 import Header from "@/src/components/Header";
@@ -79,7 +80,7 @@ export default function Projects({ projects }: ProjectsPageProps) {
   const clearFilters = () => setFilters(EMPTY_FILTERS);
 
   return (
-    <div className='hero'>
+    <div className='hero projects-page'>
       <HeadComponent
         pageTitle='Projects'
         pageDescription='Projects by Kostiantyn Demchenko, Front-End Developer: web apps, websites and Telegram mini apps built with Next.js, React, Vue and TypeScript.'
@@ -88,7 +89,12 @@ export default function Projects({ projects }: ProjectsPageProps) {
       <section className='main-container'>
         <Header />
         <main className='hero-main'>
-          <div className='accordion-container'>
+          {/* The filter column decodes in together with the project grid. */}
+          <AsciiReveal
+            className='accordion-container filters-panel'
+            preset='decode'
+            origin='top-left'
+          >
             <Accordion title='filters' show>
               <FilterList
                 typeOptions={projectTypes}
@@ -105,7 +111,7 @@ export default function Projects({ projects }: ProjectsPageProps) {
                 totalCount={projects.length}
               />
             </Accordion>
-          </div>
+          </AsciiReveal>
           <ProjectsContainer
             key={JSON.stringify(filters)}
             projects={visibleProjects}

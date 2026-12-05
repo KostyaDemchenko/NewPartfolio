@@ -2,7 +2,7 @@ import "./style.scss";
 
 interface CheckboxProps {
   label: string;
-  icon?: string | null;
+  icon?: React.ReactNode;
   count?: number;
   isChecked: boolean;
   disabled?: boolean;
@@ -37,7 +37,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
         <i className='ri-check-line'></i>
       </span>
       <span className='label-box'>
-        {icon && <i className={`icon ${icon}`} aria-hidden='true'></i>}
+        {icon && <span className='icon'>{icon}</span>}
         <span className='label-text'>{label}</span>
       </span>
       {typeof count === "number" && <span className='label-count'>{count}</span>}
