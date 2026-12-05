@@ -9,7 +9,7 @@ import "./style.scss";
 
 export default function Experience() {
   return (
-    <div className='hero'>
+    <div className='hero experience-page'>
       <HeadComponent
         pageTitle='Experience'
         pageDescription='Experience of Kostiantyn Demchenko, Front-End Developer: 4+ years with Vue 3, Next.js, React and TypeScript.'

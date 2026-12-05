@@ -1,10 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import { TuringType } from "@/src/utils/functions/turingType";
 
+import "./style.scss";
+
 type TextTags = "p" | "span" | "a" | "h1" | "h2" | "h3" | "h4";
 
-type TuringTypeProps<T extends TextTags> = {
-  el: T; // Ограничиваем только текстовыми тегами
+type TuringTypeProps = {
+  el: TextTags;
   className?: string;
   text: string;
   speed?: number;
@@ -15,7 +17,9 @@ type TuringTypeProps<T extends TextTags> = {
   rel?: string;
 };
 
-function TuringTypeText<T extends TextTags>({
+const BLOCK_TAGS = new Set<TextTags>(["p", "h1", "h2", "h3", "h4"]);
+
+function TuringTypeText({
   el,
   className,
   text,
@@ -25,23 +29,12 @@ function TuringTypeText<T extends TextTags>({
   href,
   target,
   rel,
-}: TuringTypeProps<T>) {
-  // Определяем тип элемента на основе переданного тега
-  type ElementType = T extends "a"
-    ? HTMLAnchorElement
-    : T extends "p"
-    ? HTMLParagraphElement
-    : T extends "span"
-    ? HTMLSpanElement
-    : T extends "h1" | "h2" | "h3" | "h4"
-    ? HTMLHeadingElement
-    : HTMLElement;
-
-  const elementRef = useRef<ElementType | null>(null);
+}: TuringTypeProps) {
+  const typedRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!elementRef.current) return;
-    const typer = new TuringType(elementRef.current as HTMLElement, text, {
+    if (!typedRef.current) return;
+    const typer = new TuringType(typedRef.current, text, {
       interval: speed,
       accuracy: accuracy,
       callback: callback,
@@ -51,29 +44,38 @@ function TuringTypeText<T extends TextTags>({
     return () => typer.pause();
   }, [text, speed, accuracy, callback]);
 
-  const commonProps = {
+  // Block lines reserve the size of the finished text from the first paint:
+  // an invisible copy sets the size and the typing runs on top of it. Before,
+  // the lines started empty, grew as the first letters appeared, and the
+  // centred intro jumped up on every visit. The copy also puts the real text
+  // into the server HTML for search engines and screen readers.
+  if (BLOCK_TAGS.has(el)) {
+    return React.createElement(
+      el,
+      { className: `${className ?? ""} turing-block` },
+      <span className='turing-sizer'>{text}</span>,
+      <span
+        className='turing-typed'
+        aria-hidden='true'
+        ref={(node: HTMLSpanElement | null) => {
+          typedRef.current = node;
+        }}
+      />
+    );
+  }
+
+  const inlineProps = {
     className,
-    ref: elementRef,
     "aria-label": text,
+    ref: (node: HTMLElement | null) => {
+      typedRef.current = node;
+    },
   };
 
   if (el === "a") {
-    return (
-      <a
-        href={href}
-        target={target}
-        rel={rel}
-        {...(commonProps as React.RefAttributes<HTMLAnchorElement> &
-          React.AnchorHTMLAttributes<HTMLAnchorElement>)}
-      ></a>
-    );
-  } else {
-    return React.createElement(
-      el,
-      commonProps as React.RefAttributes<ElementType> &
-        React.HTMLAttributes<ElementType>
-    );
+    return <a href={href} target={target} rel={rel} {...inlineProps}></a>;
   }
+  return React.createElement(el, inlineProps);
 }
 
 export default TuringTypeText;

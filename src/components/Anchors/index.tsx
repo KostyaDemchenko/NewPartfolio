@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { AsciiReveal } from "ascii-reveal";
+
 import Accordion from "@/src/components/Accordion";
 import EmailLink from "@/src/components/EmailLink";
 import { CONTACTS, CV_PDF_PATH } from "@/src/data/contacts";
@@ -11,14 +14,62 @@ const SECTIONS = [
   { href: "#languages", icon: "ri-translate-2", label: "Languages" },
 ];
 
+/** Id of the CV section being read: the last one whose top has passed the upper part of the screen. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const sections = ids
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
+      if (!sections.length) return;
+      const line = window.innerHeight * 0.3;
+      let current = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section.id;
+      }
+      // At the very bottom the last short sections never reach the line.
+      const last = sections[sections.length - 1];
+      if (last.getBoundingClientRect().bottom <= window.innerHeight + 2) current = last.id;
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    // The CV scrolls inside its own container on desktop and with the page on phones,
+    // so listen to every scroll in the capture phase.
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [ids]);
+
+  return active;
+}
+
+const SECTION_IDS = SECTIONS.map((section) => section.href.slice(1));
+
 const Anchors = () => {
+  const active = useActiveSection(SECTION_IDS);
+
   return (
-    <div className='accordion-container'>
+    <AsciiReveal className='accordion-container anchors' preset='decode' origin='top-left'>
       <Accordion title='personal-info' show>
         <ul>
           {SECTIONS.map((section) => (
             <li key={section.href}>
-              <a href={section.href}>
+              <a
+                href={section.href}
+                className={active === section.href.slice(1) ? "active" : undefined}
+                aria-current={active === section.href.slice(1) ? "location" : undefined}
+              >
                 <i className={section.icon} aria-hidden='true'></i>
                 {section.label}
               </a>
@@ -57,7 +108,7 @@ const Anchors = () => {
           </li>
         </ul>
       </Accordion>
-    </div>
+    </AsciiReveal>
   );
 };
 

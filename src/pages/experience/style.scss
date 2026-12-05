@@ -1,20 +1,24 @@
 @import "@/src/app/shortSyles.scss";
 
-.main-container {
-  overflow: unset;
+// Page styles are scoped: in dev, Next keeps the CSS of pages you visited,
+// and the unscoped rules here used to restyle the home page after a visit.
+.experience-page {
+  .main-container {
+    overflow: unset;
 
-  @include tablet {
-    overflow: auto;
-  }
+    @include tablet {
+      overflow: auto;
+    }
 
-  .hero-main {
-    @include flex(center, flex-start);
-    gap: 0;
-    overflow: hidden;
+    .hero-main {
+      @include flex(center, flex-start);
+      gap: 0;
+      overflow: hidden;
 
-    @include mobile {
-      @include flex(flex-start, flex-start);
-      @include f-direction(column);
+      @include mobile {
+        @include flex(flex-start, flex-start);
+        @include f-direction(column);
+      }
     }
   }
 }

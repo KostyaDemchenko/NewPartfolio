@@ -1,3 +1,5 @@
+import { AsciiReveal } from "ascii-reveal";
+
 import HeadComponent from "@/src/components/Head";
 import Header from "@/src/components/Header";
 import Footer from "@/src/components/Footer";
@@ -18,10 +20,12 @@ export default function Home() {
         <main className='hero-main'>
           <div className='blur-circle-one'></div>
           <div className='blur-circle-two'></div>
-          <div className='container'>
+          {/* The intro types itself (TuringType) and is skipped by the reveal;
+              the game panel decodes in like the other pages. */}
+          <AsciiReveal className='container' preset='decode' origin='top-left'>
             <AboutMeMain />
             <SnakeGame />
-          </div>
+          </AsciiReveal>
         </main>
         <Footer />
       </section>

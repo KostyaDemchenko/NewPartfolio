@@ -323,7 +323,7 @@ const SnakeGame: React.FC = () => {
   });
 
   return (
-    <div className='snake-game' ref={rootRef}>
+    <div className='snake-game' ref={rootRef} data-ascii='surface'>
       <div
         className='game-board'
         role='application'

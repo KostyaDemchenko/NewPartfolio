@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { AsciiReveal } from "ascii-reveal";
 
 import HeadComponent from "@/src/components/Head";
 import Header from "@/src/components/Header";
@@ -19,7 +20,7 @@ export default function ContactMe() {
   });
 
   return (
-    <div className='hero'>
+    <div className='hero contact-page'>
       <HeadComponent
         pageTitle='Contact Me'
         pageDescription='Contact Kostiantyn Demchenko, Front-End Developer: email, Telegram, LinkedIn or the contact form.'
@@ -30,7 +31,7 @@ export default function ContactMe() {
         <main className='hero-main'>
           <div className='blur-circle-one'></div>
           <div className='blur-circle-two'></div>
-          <div className='accordion-container'>
+          <AsciiReveal className='accordion-container' preset='decode' origin='top-left'>
             <Accordion title='contact' show>
               <ul>
                 <li>
@@ -56,15 +57,15 @@ export default function ContactMe() {
                 </li>
               </ul>
             </Accordion>
-          </div>
-          <div className='contact-container'>
+          </AsciiReveal>
+          <AsciiReveal className='contact-container' preset='decode' origin='top-left'>
             <ContactForm onChange={(newValues) => setContactData(newValues)} />
             <RealTimePreview
               name={contactData.name}
               email={contactData.email}
               message={contactData.message}
             />
-          </div>
+          </AsciiReveal>
         </main>
         <Footer />
       </section>

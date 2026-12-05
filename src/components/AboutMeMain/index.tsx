@@ -6,7 +6,7 @@ import "./style.scss";
 
 const AboutMeMain = () => {
   return (
-    <div className='about-me-container'>
+    <div className='about-me-container' data-ascii='skip'>
       <div className='about-me-description'>
         <TuringType
           el='p'

@@ -1,0 +1,17 @@
+.turing-block {
+  display: grid;
+
+  > .turing-sizer,
+  > .turing-typed {
+    grid-area: 1 / 1;
+    // The global `span` rule sets its own colour; these must follow the line.
+    color: inherit;
+    font: inherit;
+  }
+
+  > .turing-sizer {
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+}

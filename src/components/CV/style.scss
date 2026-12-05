@@ -11,6 +11,15 @@
   flex-shrink: 1;
   position: relative;
 
+  scroll-behavior: smooth;
+  --ascii-accent: var(--color-accent-green);
+  --ascii-flash: var(--color-accent-green);
+  --ascii-font: var(--font-main);
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+
   @include mobile {
     padding: 0 0 30px;
     overflow-y: visible;
@@ -132,12 +141,89 @@
         color: var(--color-secondary-white);
       }
     }
+
+    // Timeline: a rail on the left, a node per job, the current one pulses.
+    .job {
+      position: relative;
+      padding-left: 30px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 14px;
+        bottom: -30px;
+        width: 1px;
+        background: linear-gradient(to bottom, rgba(201, 139, 223, 0.45), rgba(108, 134, 161, 0.15));
+      }
+
+      &:last-of-type::before {
+        bottom: 0;
+        background: linear-gradient(to bottom, rgba(201, 139, 223, 0.45), transparent);
+      }
+    }
+
+    .job-node {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid var(--color-accent-purple);
+      background: var(--color-primary-blue);
+    }
+
+    .job.current .job-node {
+      border-color: var(--color-accent-green);
+      background: var(--color-accent-green);
+      box-shadow: 0 0 0 0 rgba(67, 217, 173, 0.6);
+      animation: job-pulse 2s ease-out infinite;
+    }
+  }
+
+  .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0 0;
+    padding: 0;
+  }
+
+  section .skill-chips li.skill-chip {
+    @include flex(center, center);
+    gap: 6px;
+    margin: 0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(108, 134, 161, 0.22);
+    color: var(--color-secondary-grey);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    list-style: none;
+    transition: border-color 0.2s, color 0.2s;
+
+    &.with-icon {
+      background-color: var(--color-tag);
+      border-color: transparent;
+      color: var(--color-secondary-white);
+    }
+
+    .tech-icon {
+      font-size: 0.95rem;
+      color: var(--color-accent-blue);
+    }
+
+    &:hover {
+      border-color: rgba(67, 217, 173, 0.45);
+    }
   }
 
   .skills-list {
     @include flex(flex-start, stretch);
     @include f-direction(column);
-    gap: 8px;
+
+    gap: 14px;
 
     .skills-row {
       display: grid;
@@ -151,6 +237,7 @@
     }
 
     dt {
+      padding-top: 3px;
       color: var(--color-secondary-white);
       line-height: 1.6;
     }
@@ -175,5 +262,23 @@
     &:hover {
       text-decoration: underline;
     }
+  }
+}
+
+@keyframes job-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(67, 217, 173, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(67, 217, 173, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(67, 217, 173, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-container .job.current .job-node {
+    animation: none;
   }
 }
