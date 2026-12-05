@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
 import { Fira_Code } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import "@/src/app/global.scss";
@@ -18,6 +19,7 @@ export default function App({ Component, pageProps }: AppProps) {
         }
       `}</style>
       <Component {...pageProps} />
+      <Analytics />
       <SpeedInsights />
     </>
   );
