@@ -23,7 +23,7 @@ const AboutMeMain = () => {
         <TuringType
           el='p'
           className='job-title'
-          text='> Front-End Developer · Vue · Next.js'
+          text='> Front-End Developer · React · Vue · Next.js'
           speed={90}
         />
         <nav className='about-me-actions' aria-label='Quick links'>

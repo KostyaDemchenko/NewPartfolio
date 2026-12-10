@@ -12,7 +12,7 @@ export default function Experience() {
     <div className='hero experience-page'>
       <HeadComponent
         pageTitle='Experience'
-        pageDescription='Experience of Kostiantyn Demchenko, Front-End Developer: 4+ years with Vue 3, Next.js, React and TypeScript.'
+        pageDescription='Experience of Kostiantyn Demchenko, Front-End Developer: 4+ years with React, Vue 3, Next.js and TypeScript.'
         path='/experience'
       />
       <section className='main-container'>

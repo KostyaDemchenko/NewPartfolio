@@ -12,7 +12,7 @@ export default function Home() {
     <div className='hero'>
       <HeadComponent
         pageTitle='Main'
-        pageDescription='Kostiantyn Demchenko, Front-End Developer (Vue 3, Next.js, TypeScript). Portfolio, experience and contacts.'
+        pageDescription='Kostiantyn Demchenko, Front-End Developer (React, Vue 3, Next.js, TypeScript). Portfolio, experience and contacts.'
         path='/'
       />
       <section className='main-container'>

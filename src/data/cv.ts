@@ -12,14 +12,14 @@ export interface Job {
 
 export const CV = {
   name: "Kostiantyn Demchenko",
-  role: "Front-End Developer · Vue 3 · Next.js · TypeScript",
+  role: "Front-End Developer · React · Vue 3 · Next.js · TypeScript",
   location: "Remote · Kyiv working hours",
 
   summary:
-    "Front-End Developer with 4+ years of commercial experience building product web applications with Vue 3, Next.js and TypeScript. Currently the front-end owner across several products at once, from UI architecture and design systems to CI/CD and production infrastructure. Led the front end on client projects with 1–2 developers. Comfortable beyond the browser: Node.js and NestJS services, Docker, Nginx, Cloudflare. AI-assisted development is part of my daily workflow: I keep exploring new tools and tuning setups that make delivery faster and take routine work off the team.",
+    "Front-End Developer with 4+ years of commercial experience building product web applications with React, Vue 3, Next.js and TypeScript. Currently the front-end owner across several products at once, from UI architecture and design systems to CI/CD and production infrastructure. Led the front end on client projects with 1–2 developers. Comfortable beyond the browser: Node.js and NestJS services, Docker, Nginx, Cloudflare. AI-assisted development is part of my daily workflow: I keep exploring new tools and tuning setups that make delivery faster and take routine work off the team.",
 
   skills: [
-    { group: "Core", items: "Vue 3 (Composition API), Next.js (App Router), React, TypeScript, JavaScript" },
+    { group: "Core", items: "React, Vue 3 (Composition API), Next.js (App Router), TypeScript, JavaScript" },
     { group: "State & data", items: "Pinia, Zustand, Redux, Apollo Client, REST, GraphQL, WebSockets (Centrifugo), Axios" },
     { group: "UI", items: "Tailwind CSS, SCSS, design systems and design tokens, theming, HeroUI, Material UI, Framer Motion, responsive and cross-browser layout" },
     { group: "Also worked with", items: "Angular 21 (standalone components, signals, SSR), Nx monorepo" },
