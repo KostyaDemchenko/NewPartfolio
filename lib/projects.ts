@@ -1,6 +1,7 @@
 import { sanityClient, urlFor } from "@/lib/sanity";
 import type { Project, Technology } from "@/src/types/project";
 import { technologyKey } from "@/src/utils/projectFilters";
+import { PROJECT_ORDER } from "@/src/data/projectOrder";
 
 interface RawTechnology {
   name?: string | null;
@@ -153,10 +154,20 @@ function normalizeProject(raw: RawProject): Project {
   };
 }
 
-/** All published projects, newest first. */
+function orderRank(id: string): number {
+  const index = PROJECT_ORDER.indexOf(id);
+  return index === -1 ? PROJECT_ORDER.length : index;
+}
+
+/** All published projects: the hand-picked order first, then newest first. */
 export async function getProjects(): Promise<Project[]> {
   const raw = await sanityClient.fetch<RawProject[]>(PROJECTS_QUERY);
   return raw
     .map(normalizeProject)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        orderRank(a.id) - orderRank(b.id) ||
+        b.date.localeCompare(a.date) ||
+        a.name.localeCompare(b.name),
+    );
 }

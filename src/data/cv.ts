@@ -22,13 +22,13 @@ export const CV = {
     { group: "Core", items: "React, Vue 3 (Composition API), Next.js (App Router), TypeScript, JavaScript" },
     { group: "State & data", items: "Pinia, Zustand, Redux, Apollo Client, REST, GraphQL, WebSockets (Centrifugo), Axios" },
     { group: "UI", items: "Tailwind CSS, SCSS, design systems and design tokens, theming, HeroUI, Material UI, Framer Motion, responsive and cross-browser layout" },
-    { group: "Also worked with", items: "Angular 21 (standalone components, signals, SSR), Nx monorepo" },
+    { group: "Also worked with", items: "Angular 21 (standalone components, signals, SSR), Astro, Nx monorepo, WebAssembly, Web Workers" },
     { group: "Back end", items: "Node.js, NestJS, Express, Prisma, PostgreSQL, MySQL" },
-    { group: "Infra & tooling", items: "Vite, Webpack, Docker, Nginx, Cloudflare (DNS, R2), AWS S3, GitHub Actions CI/CD, Vercel, Linux (Ubuntu), Let's Encrypt, Git" },
-    { group: "Web", items: "SEO (SSR, prerendering, Google Search Console), i18n, PWA, web performance optimization" },
+    { group: "Infra & tooling", items: "Vite, Webpack, Docker, Nginx, Cloudflare (Workers, D1, DNS, R2), AWS S3, GitHub Actions CI/CD, Vercel, Linux (Ubuntu), Let's Encrypt, Git" },
+    { group: "Web", items: "SEO (SSR, prerendering, Google Search Console), i18n (up to 15 languages), PWA, web performance optimization" },
     { group: "Graphics & real-time", items: "three.js (WebGL), Canvas 2D, Web Animations API, Web Audio API, WebRTC (P2P, TURN)" },
     { group: "AI", items: "AI agents and LLM APIs in product logic; Claude Code with MCP servers and custom skills; spec-driven development, AI-assisted code review and audits; always testing new tools and setups" },
-    { group: "Process & tools", items: "code review, estimates, technical specs and docs, Figma, Jira, Asana, Google Analytics, Photoshop, Illustrator" },
+    { group: "Process & tools", items: "code review, estimates, technical specs and docs, Figma, Jira, Asana, Google Analytics 4, GTM, Photoshop, Illustrator" },
   ],
 
   experience: [
