@@ -6,6 +6,8 @@ export const PROJECT_ORDER: readonly string[] = [
   "project-sunland",
   "project-all4band",
   "f99766cd-f42f-4a44-b992-12635dd59dbb", // Rooh
+  // Native Mac app
+  "project-ampersky",
   // Browser tool sites
   "project-viewcadfile",
   "project-stlwright",

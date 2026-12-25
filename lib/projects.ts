@@ -2,6 +2,7 @@ import { sanityClient, urlFor } from "@/lib/sanity";
 import type { Project, Technology } from "@/src/types/project";
 import { technologyKey } from "@/src/utils/projectFilters";
 import { PROJECT_ORDER } from "@/src/data/projectOrder";
+import { PROJECT_VIDEOS } from "@/src/data/projectVideos";
 
 interface RawTechnology {
   name?: string | null;
@@ -150,6 +151,7 @@ function normalizeProject(raw: RawProject): Project {
     description: raw.description?.trim() || "",
     source: raw.source?.trim() || null,
     image: imageUrl(raw.prev_url),
+    video: PROJECT_VIDEOS[raw._id] ?? null,
     technologies,
   };
 }

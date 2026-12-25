@@ -19,5 +19,7 @@ export interface Project {
   description: string;
   source: string | null;
   image: string | null;
+  /** Muted looping clip for the details window; the image is its poster. */
+  video: string | null;
   technologies: Technology[];
 }

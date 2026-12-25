@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AsciiReveal } from "ascii-reveal";
 
 import { ProjectImage } from "@/src/components/ProjectCard";
+import ProjectVideo from "@/src/components/ProjectVideo";
 import TechIcon from "@/src/components/TechIcon";
 import type { Project } from "@/src/types/project";
 import { typeLabel } from "@/src/utils/projectFilters";
@@ -35,14 +36,15 @@ const ProjectDetails = ({
   onNavigate,
   onClose,
 }: ProjectDetailsProps) => {
-  const { name, type, image, description, dateLabel, technologies, source } = project;
+  const { name, type, image, video, description, dateLabel, technologies, source } = project;
   const canNavigate = total > 1;
 
-  // Arrow keys flip through the projects, unless focus is in a text field.
+  // Arrow keys flip through the projects, unless focus is in a text field or on a clip (they seek there).
   useEffect(() => {
     if (!canNavigate) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      const { target } = event;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLVideoElement) return;
       if (event.key === "ArrowLeft") onNavigate(-1);
       if (event.key === "ArrowRight") onNavigate(1);
     };
@@ -98,7 +100,11 @@ const ProjectDetails = ({
       {/* Keyed by project, so switching projects decodes the new one in from the pointer. */}
       <AsciiReveal key={project.id} className='details-body' preset='decode' origin='pointer'>
         <div className='details-media'>
-          <ProjectImage src={image} alt={`${name} preview`} className='details-image' eager />
+          {video ? (
+            <ProjectVideo src={video} poster={image} label={`${name} preview`} className='details-image' />
+          ) : (
+            <ProjectImage src={image} alt={`${name} preview`} className='details-image' eager />
+          )}
         </div>
 
         <div className='details-grid'>
