@@ -82,6 +82,18 @@
     border-radius: 10px;
     border: 1px solid rgba(108, 134, 161, 0.16);
     background-color: var(--color-card);
+    position: relative;
+    isolation: isolate;
+
+    // A blurred copy of the cover fills the sides when the image is narrower than the window.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -40px; // keeps the soft edge of the blur out of sight
+      z-index: -1;
+      background: var(--cover, none) center / cover;
+      filter: blur(28px) brightness(0.35);
+    }
   }
 
   .details-image {

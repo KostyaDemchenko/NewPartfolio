@@ -21,17 +21,13 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  // As many columns as fit at 300px or wider, three at most (the two 20px gaps make 40px).
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(300px, calc((100% - 40px) / 3))), 1fr)
+  );
   gap: 26px 20px;
   align-content: start;
-
-  @include macbook {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include max-w-media(1000px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .no-projects {

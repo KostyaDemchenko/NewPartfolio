@@ -5,7 +5,6 @@
   @include f-direction(column);
   position: relative;
   gap: 10px;
-  height: 390px;
   min-width: 0;
   // The lift lives on the card, not on the body: a transform on the body would
   // make it a stacking context and trap the external link under the card button.
@@ -30,6 +29,8 @@
     color: var(--color-text-blue);
     font: inherit;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0; // a long name stays whole, the type next to it gets the ellipsis
     cursor: pointer;
     transition: color 0.2s;
 
@@ -48,6 +49,8 @@
 
   .project-type {
     font-weight: 450;
+    min-width: 0;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -67,7 +70,8 @@
   .project-image {
     position: relative;
     flex-shrink: 0;
-    height: 160px;
+    // Close to the covers' own proportions (1.5-2.1), so only thin edges are cropped.
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-bottom: 1px solid rgba(108, 134, 161, 0.14);
 
@@ -76,32 +80,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top; // taller screenshots keep the site header
       transition: transform 0.5s ease;
-    }
-
-    .open-project-button {
-      @include flex(center, center);
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 2; // above the stretched card button
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background-color: rgba(1, 18, 33, 0.78);
-      border: 1px solid rgba(134, 225, 249, 0.35);
-      color: var(--color-accent-blue);
-      font-size: 1.1rem;
-      text-decoration: none;
-      backdrop-filter: blur(6px);
-      transition: background-color 0.2s, color 0.2s, transform 0.2s;
-
-      &:hover,
-      &:focus-visible {
-        background-color: var(--color-accent-blue);
-        color: var(--color-primary-blue);
-        transform: scale(1.08);
-      }
     }
   }
 
@@ -134,6 +114,7 @@
     list-style: none;
     max-height: 54px; // two rows of 24px tags at most
     overflow: hidden;
+    container-type: inline-size;
 
     .tech-tag {
       @include flex(center, center);
@@ -167,11 +148,28 @@
         border: 1px solid var(--color-field-border);
         color: var(--color-secondary-grey);
       }
+
+      &.narrow {
+        display: none;
+      }
+
+      @container (max-width: 319px) {
+        &:nth-child(3):not(.more),
+        &.wide {
+          display: none;
+        }
+
+        &.narrow {
+          display: flex;
+        }
+      }
     }
   }
 
   .project-meta {
-    @include flex(space-between, center);
+    @include flex(flex-start, center);
+    gap: 12px;
+    min-height: 30px; // same height with and without the external link
     margin-top: auto;
     font-size: 0.85rem;
     color: var(--color-secondary-grey);
@@ -183,11 +181,33 @@
     .project-more {
       @include flex(center, center);
       gap: 4px;
+      margin-left: auto;
       color: var(--color-secondary-grey);
       transition: color 0.2s;
 
       i {
         transition: transform 0.2s;
+      }
+    }
+
+    .open-project-button {
+      @include flex(center, center);
+      position: relative;
+      z-index: 2; // above the stretched card button
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid rgba(134, 225, 249, 0.35);
+      color: var(--color-accent-blue);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--color-accent-blue);
+        color: var(--color-primary-blue);
       }
     }
   }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { AsciiReveal } from "ascii-reveal";
 
 import { ProjectImage } from "@/src/components/ProjectCard";
@@ -99,7 +99,10 @@ const ProjectDetails = ({
 
       {/* Keyed by project, so switching projects decodes the new one in from the pointer. */}
       <AsciiReveal key={project.id} className='details-body' preset='decode' origin='pointer'>
-        <div className='details-media'>
+        <div
+          className='details-media'
+          style={image && !video ? ({ "--cover": `url("${image}")` } as CSSProperties) : undefined}
+        >
           {video ? (
             <ProjectVideo src={video} poster={image} label={`${name} preview`} className='details-image' />
           ) : (

@@ -5,6 +5,8 @@ import type { Project } from "@/src/types/project";
 import "./style.scss";
 
 const MAX_CARD_TAGS = 3;
+// Narrow cards hide the third tag (container query in style.scss), so the counter stays on the same row.
+const NARROW_CARD_TAGS = 2;
 
 interface ProjectCardProps {
   project: Project;
@@ -48,12 +50,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const isHighlighted = (slug: string) => highlightedTech.includes(slug);
 
-  // Cards have a fixed height, so show a few tags (filtered ones first) and a counter.
+  // Keep the cards compact: show a few tags (filtered ones first) and a counter.
   const cardTech = [...technologies].sort(
     (a, b) => Number(isHighlighted(b.slug)) - Number(isHighlighted(a.slug))
   );
   const visibleTech = cardTech.slice(0, MAX_CARD_TAGS);
-  const hiddenTech = cardTech.slice(MAX_CARD_TAGS);
+  const counters = [
+    { fit: "wide", hidden: cardTech.slice(MAX_CARD_TAGS) },
+    { fit: "narrow", hidden: cardTech.slice(NARROW_CARD_TAGS) },
+  ];
 
   return (
     <article className='project-card'>
@@ -73,19 +78,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       <div className='project-card-body' data-ascii='surface'>
         <div className='project-image'>
           <ProjectImage src={image} alt={`${name} preview`} />
-          {source && (
-            <a
-              href={source}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='open-project-button'
-              aria-label={`Open ${name} in a new tab`}
-              title='Open the project'
-              data-ascii='fade'
-            >
-              <i className='ri-arrow-right-up-line' aria-hidden='true'></i>
-            </a>
-          )}
         </div>
 
         <div className='project-box'>
@@ -100,10 +92,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 {tech.name}
               </li>
             ))}
-            {hiddenTech.length > 0 && (
-              <li className='tech-tag more' title={hiddenTech.map((t) => t.name).join(", ")}>
-                +{hiddenTech.length}
-              </li>
+            {counters.map(
+              ({ fit, hidden }) =>
+                hidden.length > 0 && (
+                  <li
+                    key={fit}
+                    className={`tech-tag more ${fit}`}
+                    title={hidden.map((t) => t.name).join(", ")}
+                  >
+                    +{hidden.length}
+                  </li>
+                )
             )}
           </ul>
           <div className='project-meta'>
@@ -111,6 +110,19 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <span className='project-more' aria-hidden='true'>
               _details <i className='ri-arrow-right-line'></i>
             </span>
+            {source && (
+              <a
+                href={source}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='open-project-button'
+                aria-label={`Open ${name} in a new tab`}
+                title='Open the project'
+                data-ascii='fade'
+              >
+                <i className='ri-arrow-right-up-line' aria-hidden='true'></i>
+              </a>
+            )}
           </div>
         </div>
       </div>
