@@ -16,7 +16,7 @@ export const CV = {
   location: "Remote · Kyiv working hours",
 
   summary:
-    "Front-End Developer with 4+ years of commercial experience building product web applications with React, Vue 3, Next.js and TypeScript. Currently the front-end owner across several products at once, from UI architecture and design systems to CI/CD and production infrastructure. Led the front end on client projects with 1–2 developers. Comfortable beyond the browser: Node.js and NestJS services, Docker, Nginx, Cloudflare. AI-assisted development is part of my daily workflow: I keep exploring new tools and tuning setups that make delivery faster and take routine work off the team.",
+    "Front-End Developer with 4+ years of commercial experience building product web applications with React, Vue 3, Next.js and TypeScript. Over the past year owned the front end of several products at once, from UI architecture and design systems to CI/CD and production infrastructure. Led the front end on client projects with 1–2 developers. Comfortable beyond the browser: Node.js and NestJS services, Docker, Nginx, Cloudflare. AI-assisted development is part of my daily workflow: I keep exploring new tools and tuning setups that make delivery faster and take routine work off the team.",
 
   skills: [
     { group: "Core", items: "React, Vue 3 (Composition API), Next.js (App Router), TypeScript, JavaScript" },
@@ -35,16 +35,16 @@ export const CV = {
     {
       title: "Primary Front-End Developer",
       company: "Product & outsourcing company (NDA)",
-      period: "Oct 2025 – Present",
+      period: "Oct 2025 – Dec 2026",
       details: "Full-time · Remote",
       bullets: [
-        "Own the front end across several products running in parallel: an internal CRM (Vue 3), a recruiting platform (Next.js), a white-label fintech platform and marketing sites (Angular 21). Directed 1–2 developers who joined for delivery phases: task breakdown, code review and technical decisions.",
-        "Built the internal CRM from scratch to production: ~25 pages, custom UI component library, data tables with inline editing and advanced filtering, Pinia state architecture, role/permission matrix and real-time updates over WebSockets (Centrifugo).",
+        "Owned the front end across several products running in parallel: an internal CRM (Vue 3), a recruiting platform (Next.js), a white-label fintech platform and marketing sites (Angular 21). Directed 1–2 developers who joined for delivery phases: task breakdown, code review and technical decisions.",
+        "Brought the internal CRM to production as its primary front-end developer: ~25 pages, custom UI component library, data tables with inline editing and advanced filtering, Pinia state architecture, role/permission matrix and real-time updates over WebSockets (Centrifugo).",
         "Designed a token-based theming system: a full dark theme (109 design tokens × 2 themes), WCAG AA contrast audit, flash-free theme switching and a guide for adding new themes.",
         "Took over the recruiting platform mid-development: moved the whole UI onto a design system, designed and shipped the desktop layout from spec to code, replaced 22 MB of SVG-wrapped images with WebP.",
-        "Fintech platform (Nx monorepo, Angular 21, SSR): built the marketing site and docs, integrated the auth flow, redesigning the client app from Angular Material to the in-house UI kit.",
+        "Fintech platform (Nx monorepo, Angular 21, SSR): built the marketing site and docs, integrated the auth flow, moved the client app from Angular Material to the in-house UI kit.",
         "Reworked the company website for a rebrand as the sole developer: SEO from scratch, prerendering of 21 pages, 3 languages, lead forms into Google Sheets, font payload cut from 2.1 MB to 395 KB (−81%).",
-        "Set up production infrastructure for several sites from scratch: VPS, Nginx, Cloudflare, Let's Encrypt, systemd services, server hardening. Own CI/CD, Vite build optimization, environment configs and proxy/CORS setup.",
+        "Set up production infrastructure for several sites from scratch: VPS, Nginx, Cloudflare, Let's Encrypt, systemd services, server hardening. Owned CI/CD, Vite build optimization, environment configs and proxy/CORS setup.",
         "AI in products and delivery: LLM APIs and AI agents in product logic, Claude Code with MCP and custom skills.",
         "Code review (including backend PRs), estimates broken down by user flow, technical specs and documentation, project handovers and onboarding of new team members.",
       ],
